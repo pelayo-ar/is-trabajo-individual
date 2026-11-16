@@ -22,7 +22,6 @@ CREATE TABLE IF NOT EXISTS incidencias (
 ) ENGINE=InnoDB;
 
 -- Tabla de comentarios asociados a una incidencia y a un usuario.
--- Ambas claves foráneas usan CASCADE, según lo acordado.
 CREATE TABLE IF NOT EXISTS comentarios (
     id          INT AUTO_INCREMENT PRIMARY KEY,
     incident_id INT NOT NULL,
