@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ServiceDesk</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <h1>ServiceDesk</h1>
+    <nav>
+      <a href="#/">Incidencias</a>
+      <a href="#/nueva">Nueva incidencia</a>
+    </nav>
+  </header>
+
+  <!-- Contenedor donde app.js dibuja cada vista según el hash de la URL. -->
+  <main id="vista"></main>
+
+  <!-- Mensajes de error o confirmación devueltos por la API. -->
+  <div id="aviso" role="alert" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

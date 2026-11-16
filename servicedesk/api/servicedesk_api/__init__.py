@@ -30,4 +30,9 @@ def create_app():
     from .api import api as api_blueprint
     app.register_blueprint(api_blueprint, url_prefix="/api")
 
+    # Registramos el blueprint de la interfaz web en la raíz, para que la página quede en "/".
+    # Como la interfaz y la API comparten origen, el navegador no necesita CORS.
+    from .interfaz import interfaz as interfaz_blueprint
+    app.register_blueprint(interfaz_blueprint)
+
     return app
