@@ -1,0 +1,216 @@
+openapi: 3.0.3
+info:
+  title: ServiceDesk API
+  version: 1.0.0
+  description: API REST para gestionar incidencias y sus comentarios.
+servers:
+  - url: /api
+tags:
+  - name: Incidencias
+  - name: Comentarios
+  - name: Usuarios
+
+paths:
+  /incidents:
+    get:
+      tags: [Incidencias]
+      summary: Listar incidencias
+      parameters:
+        - name: status
+          in: query
+          schema: { $ref: "#/components/schemas/Estado" }
+        - name: priority
+          in: query
+          schema: { $ref: "#/components/schemas/Prioridad" }
+      responses:
+        "200":
+          description: Lista de incidencias
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Incidencia" }
+        "422": { $ref: "#/components/responses/ErrorValidacion" }
+    post:
+      tags: [Incidencias]
+      summary: Crear incidencia
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/IncidenciaNueva" }
+      responses:
+        "201":
+          description: Incidencia creada. La cabecera Location indica su URL.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Incidencia" }
+        "400": { $ref: "#/components/responses/ErrorGeneral" }
+        "422": { $ref: "#/components/responses/ErrorValidacion" }
+
+  /incidents/{id}:
+    parameters:
+      - $ref: "#/components/parameters/Id"
+    get:
+      tags: [Incidencias]
+      summary: Consultar incidencia
+      responses:
+        "200":
+          description: Incidencia encontrada
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Incidencia" }
+        "404": { $ref: "#/components/responses/ErrorGeneral" }
+    put:
+      tags: [Incidencias]
+      summary: Modificar incidencia (envío parcial)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/IncidenciaModificable" }
+      responses:
+        "200":
+          description: Incidencia modificada
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Incidencia" }
+        "400": { $ref: "#/components/responses/ErrorGeneral" }
+        "404": { $ref: "#/components/responses/ErrorGeneral" }
+        "422": { $ref: "#/components/responses/ErrorValidacion" }
+    delete:
+      tags: [Incidencias]
+      summary: Eliminar incidencia (y sus comentarios)
+      responses:
+        "204": { description: Eliminada correctamente }
+        "404": { $ref: "#/components/responses/ErrorGeneral" }
+
+  /incidents/{id}/comments:
+    parameters:
+      - $ref: "#/components/parameters/Id"
+    get:
+      tags: [Comentarios]
+      summary: Listar comentarios de una incidencia
+      responses:
+        "200":
+          description: Comentarios en orden cronológico
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Comentario" }
+        "404": { $ref: "#/components/responses/ErrorGeneral" }
+    post:
+      tags: [Comentarios]
+      summary: Añadir comentario a una incidencia
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ComentarioNuevo" }
+      responses:
+        "201":
+          description: Comentario creado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Comentario" }
+        "400": { $ref: "#/components/responses/ErrorGeneral" }
+        "404": { $ref: "#/components/responses/ErrorGeneral" }
+        "422": { $ref: "#/components/responses/ErrorValidacion" }
+
+  /users:
+    get:
+      tags: [Usuarios]
+      summary: Listar usuarios
+      responses:
+        "200":
+          description: Lista de usuarios
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Usuario" }
+
+components:
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer, minimum: 1 }
+  schemas:
+    Prioridad:
+      type: string
+      enum: [baja, media, alta, critica]   # SUPUESTO: confirmar con schema.sql
+    Estado:
+      type: string
+      enum: [abierta, en_curso, resuelta, cerrada]   # SUPUESTO: confirmar con schema.sql
+    Incidencia:
+      type: object
+      properties:
+        id: { type: integer, example: 1 }
+        title: { type: string, maxLength: 200, example: "Impresora sin conexión" }
+        description: { type: string, example: "La impresora de la planta 2 no responde." }
+        priority: { $ref: "#/components/schemas/Prioridad" }
+        status: { $ref: "#/components/schemas/Estado" }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    IncidenciaNueva:
+      type: object
+      required: [title]
+      properties:
+        title: { type: string, maxLength: 200 }
+        description: { type: string }
+        priority: { $ref: "#/components/schemas/Prioridad" }
+        status: { $ref: "#/components/schemas/Estado" }
+    IncidenciaModificable:
+      type: object
+      description: Todos los campos son opcionales; solo se modifican los enviados.
+      properties:
+        title: { type: string, maxLength: 200 }
+        description: { type: string }
+        priority: { $ref: "#/components/schemas/Prioridad" }
+        status: { $ref: "#/components/schemas/Estado" }
+    Comentario:
+      type: object
+      properties:
+        id: { type: integer, example: 1 }
+        incident_id: { type: integer, example: 1 }
+        user_id: { type: integer, example: 2 }
+        comment: { type: string, example: "Revisado el cable de red." }
+        created_at: { type: string, format: date-time }
+    ComentarioNuevo:
+      type: object
+      required: [user_id, comment]
+      properties:
+        user_id: { type: integer, example: 2 }
+        comment: { type: string }
+    Usuario:
+      type: object
+      properties:
+        id: { type: integer, example: 1 }
+        name: { type: string, example: "Ana García" }
+        email: { type: string, example: "ana@example.com" }
+    Error:
+      type: object
+      properties:
+        error: { type: string, example: "not_found" }
+        mensaje: { type: string, example: "No existe la incidencia 99" }
+        detalles:
+          type: object
+          additionalProperties: { type: string }
+  responses:
+    ErrorGeneral:
+      description: Error de la petición
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    ErrorValidacion:
+      description: Datos no válidos (detalla los campos incorrectos)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example:
+            error: error_validacion
+            mensaje: Datos de incidencia no válidos
+            detalles: { priority: "Valores admitidos: baja, media, alta, critica" }
