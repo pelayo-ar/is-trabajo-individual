@@ -299,7 +299,7 @@ Ninguna de estas operaciones es destructiva para datos, pero revertir ufw o SSH 
 
 ## 20. Evidencias para la memoria técnica
 
-Guardar en `~/fase01_evidencias.txt` (o en la carpeta de capturas del repositorio):
+Guardar en `~/fase01_evidencias.txt`:
 
 - Salida de `cat /etc/os-release` y `hostnamectl`.
 - Salida de `ip -br addr`, `ip route` y `ping -c 3 1.1.1.1`.
