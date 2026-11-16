@@ -141,10 +141,10 @@ components:
   schemas:
     Prioridad:
       type: string
-      enum: [baja, media, alta, critica]   # SUPUESTO: confirmar con schema.sql
+      enum: [baja, media, alta, critica]
     Estado:
       type: string
-      enum: [abierta, en_curso, resuelta, cerrada]   # SUPUESTO: confirmar con schema.sql
+      enum: [abierta, en_curso, resuelta, cerrada]
     Incidencia:
       type: object
       properties:
