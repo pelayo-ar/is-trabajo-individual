@@ -224,3 +224,7 @@ venv/
 __pycache__/
 *.pyc
 servicedesk/api/venv/
+
+# Ejecución local de ServiceDesk
+run/
+logs/
