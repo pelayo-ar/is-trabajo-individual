@@ -228,3 +228,6 @@ servicedesk/api/venv/
 # Ejecución local de ServiceDesk
 run/
 logs/
+
+# Certificados
+*.crt
