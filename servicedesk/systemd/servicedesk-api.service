@@ -1,0 +1,29 @@
+[Unit]
+Description=ServiceDesk API (Flask + Gunicorn)
+Documentation=file:///home/uo300233/is-trabajo-individual/servicedesk/api
+After=network-online.target mariadb.service
+Wants=mariadb.service network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=servicedesk
+Group=servicedesk
+WorkingDirectory=/opt/servicedesk/api
+# Cargamos SERVICEDESK_DB_URI desde un fichero fuera del repositorio con permisos 600.
+EnvironmentFile=/etc/servicedesk/servicedesk.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+# Gunicorn escucha solo en local; Nginx será el único punto de entrada (Fase 6).
+ExecStart=/opt/servicedesk/venv/bin/gunicorn -b 127.0.0.1:5000 -w 2 lanzar:app
+Restart=on-failure
+RestartSec=5
+# Endurecimiento básico: sin escalada de privilegios, directorio temporal propio,
+# sistema de ficheros del sistema de solo lectura y sin acceso a los homes.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
