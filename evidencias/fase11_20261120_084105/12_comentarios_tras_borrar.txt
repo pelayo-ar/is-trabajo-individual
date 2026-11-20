@@ -1,0 +1,8 @@
+HTTP/1.1 404 NOT FOUND
+Server: nginx/1.28.3 (Ubuntu)
+Date: Fri, 20 Nov 2026 07:41:14 GMT
+Content-Type: application/json
+Content-Length: 56
+Connection: keep-alive
+
+{"error":"error","mensaje":"No existe la incidencia 8"}

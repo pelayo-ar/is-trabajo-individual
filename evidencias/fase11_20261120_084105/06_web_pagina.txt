@@ -1,0 +1,38 @@
+HTTP/1.1 200 OK
+Server: nginx/1.28.3 (Ubuntu)
+Date: Fri, 20 Nov 2026 07:41:08 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 662
+Connection: keep-alive
+Content-Disposition: inline; filename=index.html
+Last-Modified: Wed, 18 Nov 2026 11:36:03 GMT
+Cache-Control: no-cache
+ETag: "1795001763.951013-662-224532614"
+Accept-Ranges: bytes
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ServiceDesk</title>
+  <link rel="stylesheet" href="/recursos/estilo.css">
+</head>
+<body>
+  <header>
+    <h1>ServiceDesk</h1>
+    <nav>
+      <a href="#/">Incidencias</a>
+      <a href="#/nueva">Nueva incidencia</a>
+    </nav>
+  </header>
+
+  <!-- Contenedor donde app.js dibuja cada vista según el hash de la URL. -->
+  <main id="vista"></main>
+
+  <!-- Mensajes de error o confirmación devueltos por la API. -->
+  <div id="aviso" role="alert" hidden></div>
+
+  <script src="/recursos/app.js"></script>
+</body>
+</html>
