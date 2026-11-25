@@ -1,0 +1,1 @@
+2026/11/25 11:06:50 [error] 17608#17608: *51 connect() failed (111: Connection refused) while connecting to upstream, client: 156.35.165.4, server: _, request: "GET /api/incidents HTTP/1.1", upstream: "http://127.0.0.1:5000/api/incidents", host: "156.35.165.4"

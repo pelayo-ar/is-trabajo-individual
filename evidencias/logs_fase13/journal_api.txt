@@ -1,0 +1,84 @@
+nov 25 11:02:24 servicedesk systemd[1]: Started servicedesk-api.service - ServiceDesk API (Flask + Gunicorn).
+nov 25 11:02:24 servicedesk gunicorn[115211]: [2026-11-25 11:02:24 +0100] [115211] [INFO] Starting gunicorn 23.0.0
+nov 25 11:02:24 servicedesk gunicorn[115211]: [2026-11-25 11:02:24 +0100] [115211] [ERROR] Connection in use: ('127.0.0.1', 5000)
+nov 25 11:02:24 servicedesk gunicorn[115211]: [2026-11-25 11:02:24 +0100] [115211] [ERROR] connection to ('127.0.0.1', 5000) failed: [Errno 98] Address already in use
+nov 25 11:02:25 servicedesk gunicorn[115211]: [2026-11-25 11:02:25 +0100] [115211] [ERROR] Connection in use: ('127.0.0.1', 5000)
+nov 25 11:02:25 servicedesk gunicorn[115211]: [2026-11-25 11:02:25 +0100] [115211] [ERROR] connection to ('127.0.0.1', 5000) failed: [Errno 98] Address already in use
+nov 25 11:02:26 servicedesk gunicorn[115211]: [2026-11-25 11:02:26 +0100] [115211] [ERROR] Connection in use: ('127.0.0.1', 5000)
+nov 25 11:02:26 servicedesk gunicorn[115211]: [2026-11-25 11:02:26 +0100] [115211] [ERROR] connection to ('127.0.0.1', 5000) failed: [Errno 98] Address already in use
+nov 25 11:02:27 servicedesk gunicorn[115211]: [2026-11-25 11:02:27 +0100] [115211] [ERROR] Connection in use: ('127.0.0.1', 5000)
+nov 25 11:02:27 servicedesk gunicorn[115211]: [2026-11-25 11:02:27 +0100] [115211] [ERROR] connection to ('127.0.0.1', 5000) failed: [Errno 98] Address already in use
+nov 25 11:02:28 servicedesk gunicorn[115211]: [2026-11-25 11:02:28 +0100] [115211] [ERROR] Connection in use: ('127.0.0.1', 5000)
+nov 25 11:02:28 servicedesk gunicorn[115211]: [2026-11-25 11:02:28 +0100] [115211] [ERROR] connection to ('127.0.0.1', 5000) failed: [Errno 98] Address already in use
+nov 25 11:02:29 servicedesk gunicorn[115211]: [2026-11-25 11:02:29 +0100] [115211] [ERROR] Can't connect to ('127.0.0.1', 5000)
+nov 25 11:02:29 servicedesk systemd[1]: servicedesk-api.service: Main process exited, code=exited, status=1/FAILURE
+nov 25 11:02:29 servicedesk systemd[1]: servicedesk-api.service: Failed with result 'exit-code'.
+nov 25 11:02:35 servicedesk systemd[1]: servicedesk-api.service: Scheduled restart job, restart counter is at 1.
+nov 25 11:02:35 servicedesk systemd[1]: Started servicedesk-api.service - ServiceDesk API (Flask + Gunicorn).
+nov 25 11:02:35 servicedesk gunicorn[115267]: [2026-11-25 11:02:35 +0100] [115267] [INFO] Starting gunicorn 23.0.0
+nov 25 11:02:35 servicedesk gunicorn[115267]: [2026-11-25 11:02:35 +0100] [115267] [ERROR] Connection in use: ('127.0.0.1', 5000)
+nov 25 11:02:35 servicedesk gunicorn[115267]: [2026-11-25 11:02:35 +0100] [115267] [ERROR] connection to ('127.0.0.1', 5000) failed: [Errno 98] Address already in use
+nov 25 11:02:36 servicedesk systemd[1]: Stopping servicedesk-api.service - ServiceDesk API (Flask + Gunicorn)...
+nov 25 11:02:36 servicedesk gunicorn[115267]: [2026-11-25 11:02:36 +0100] [115267] [ERROR] Connection in use: ('127.0.0.1', 5000)
+nov 25 11:02:36 servicedesk gunicorn[115267]: [2026-11-25 11:02:36 +0100] [115267] [ERROR] connection to ('127.0.0.1', 5000) failed: [Errno 98] Address already in use
+nov 25 11:02:37 servicedesk gunicorn[115267]: [2026-11-25 11:02:37 +0100] [115267] [ERROR] Connection in use: ('127.0.0.1', 5000)
+nov 25 11:02:37 servicedesk gunicorn[115267]: [2026-11-25 11:02:37 +0100] [115267] [ERROR] connection to ('127.0.0.1', 5000) failed: [Errno 98] Address already in use
+nov 25 11:02:38 servicedesk gunicorn[115267]: [2026-11-25 11:02:38 +0100] [115267] [ERROR] Connection in use: ('127.0.0.1', 5000)
+nov 25 11:02:38 servicedesk gunicorn[115267]: [2026-11-25 11:02:38 +0100] [115267] [ERROR] connection to ('127.0.0.1', 5000) failed: [Errno 98] Address already in use
+nov 25 11:02:39 servicedesk gunicorn[115267]: [2026-11-25 11:02:39 +0100] [115267] [ERROR] Connection in use: ('127.0.0.1', 5000)
+nov 25 11:02:39 servicedesk gunicorn[115267]: [2026-11-25 11:02:39 +0100] [115267] [ERROR] connection to ('127.0.0.1', 5000) failed: [Errno 98] Address already in use
+nov 25 11:02:40 servicedesk gunicorn[115267]: [2026-11-25 11:02:40 +0100] [115267] [ERROR] Can't connect to ('127.0.0.1', 5000)
+nov 25 11:02:40 servicedesk systemd[1]: servicedesk-api.service: Main process exited, code=exited, status=1/FAILURE
+nov 25 11:02:40 servicedesk systemd[1]: servicedesk-api.service: Failed with result 'exit-code'.
+nov 25 11:02:40 servicedesk systemd[1]: Stopped servicedesk-api.service - ServiceDesk API (Flask + Gunicorn).
+nov 25 11:02:54 servicedesk systemd[1]: Started servicedesk-api.service - ServiceDesk API (Flask + Gunicorn).
+nov 25 11:02:54 servicedesk gunicorn[115404]: [2026-11-25 11:02:54 +0100] [115404] [INFO] Starting gunicorn 23.0.0
+nov 25 11:02:54 servicedesk gunicorn[115404]: [2026-11-25 11:02:54 +0100] [115404] [ERROR] Connection in use: ('127.0.0.1', 5000)
+nov 25 11:02:54 servicedesk gunicorn[115404]: [2026-11-25 11:02:54 +0100] [115404] [ERROR] connection to ('127.0.0.1', 5000) failed: [Errno 98] Address already in use
+nov 25 11:02:55 servicedesk gunicorn[115404]: [2026-11-25 11:02:55 +0100] [115404] [ERROR] Connection in use: ('127.0.0.1', 5000)
+nov 25 11:02:55 servicedesk gunicorn[115404]: [2026-11-25 11:02:55 +0100] [115404] [ERROR] connection to ('127.0.0.1', 5000) failed: [Errno 98] Address already in use
+nov 25 11:02:56 servicedesk gunicorn[115404]: [2026-11-25 11:02:56 +0100] [115404] [ERROR] Connection in use: ('127.0.0.1', 5000)
+nov 25 11:02:56 servicedesk gunicorn[115404]: [2026-11-25 11:02:56 +0100] [115404] [ERROR] connection to ('127.0.0.1', 5000) failed: [Errno 98] Address already in use
+nov 25 11:02:57 servicedesk gunicorn[115404]: [2026-11-25 11:02:57 +0100] [115404] [ERROR] Connection in use: ('127.0.0.1', 5000)
+nov 25 11:02:57 servicedesk gunicorn[115404]: [2026-11-25 11:02:57 +0100] [115404] [ERROR] connection to ('127.0.0.1', 5000) failed: [Errno 98] Address already in use
+nov 25 11:02:58 servicedesk gunicorn[115404]: [2026-11-25 11:02:58 +0100] [115404] [ERROR] Connection in use: ('127.0.0.1', 5000)
+nov 25 11:02:58 servicedesk gunicorn[115404]: [2026-11-25 11:02:58 +0100] [115404] [ERROR] connection to ('127.0.0.1', 5000) failed: [Errno 98] Address already in use
+nov 25 11:02:59 servicedesk gunicorn[115404]: [2026-11-25 11:02:59 +0100] [115404] [ERROR] Can't connect to ('127.0.0.1', 5000)
+nov 25 11:02:59 servicedesk systemd[1]: servicedesk-api.service: Main process exited, code=exited, status=1/FAILURE
+nov 25 11:02:59 servicedesk systemd[1]: servicedesk-api.service: Failed with result 'exit-code'.
+nov 25 11:03:04 servicedesk systemd[1]: servicedesk-api.service: Scheduled restart job, restart counter is at 1.
+nov 25 11:03:04 servicedesk systemd[1]: Started servicedesk-api.service - ServiceDesk API (Flask + Gunicorn).
+nov 25 11:03:04 servicedesk gunicorn[115454]: [2026-11-25 11:03:04 +0100] [115454] [INFO] Starting gunicorn 23.0.0
+nov 25 11:03:04 servicedesk gunicorn[115454]: [2026-11-25 11:03:04 +0100] [115454] [ERROR] Connection in use: ('127.0.0.1', 5000)
+nov 25 11:03:04 servicedesk gunicorn[115454]: [2026-11-25 11:03:04 +0100] [115454] [ERROR] connection to ('127.0.0.1', 5000) failed: [Errno 98] Address already in use
+nov 25 11:03:05 servicedesk gunicorn[115454]: [2026-11-25 11:03:05 +0100] [115454] [ERROR] Connection in use: ('127.0.0.1', 5000)
+nov 25 11:03:05 servicedesk gunicorn[115454]: [2026-11-25 11:03:05 +0100] [115454] [ERROR] connection to ('127.0.0.1', 5000) failed: [Errno 98] Address already in use
+nov 25 11:03:06 servicedesk gunicorn[115454]: [2026-11-25 11:03:06 +0100] [115454] [ERROR] Connection in use: ('127.0.0.1', 5000)
+nov 25 11:03:06 servicedesk gunicorn[115454]: [2026-11-25 11:03:06 +0100] [115454] [ERROR] connection to ('127.0.0.1', 5000) failed: [Errno 98] Address already in use
+nov 25 11:03:07 servicedesk gunicorn[115454]: [2026-11-25 11:03:07 +0100] [115454] [ERROR] Connection in use: ('127.0.0.1', 5000)
+nov 25 11:03:07 servicedesk gunicorn[115454]: [2026-11-25 11:03:07 +0100] [115454] [ERROR] connection to ('127.0.0.1', 5000) failed: [Errno 98] Address already in use
+nov 25 11:03:08 servicedesk gunicorn[115454]: [2026-11-25 11:03:08 +0100] [115454] [ERROR] Connection in use: ('127.0.0.1', 5000)
+nov 25 11:03:08 servicedesk gunicorn[115454]: [2026-11-25 11:03:08 +0100] [115454] [ERROR] connection to ('127.0.0.1', 5000) failed: [Errno 98] Address already in use
+nov 25 11:03:09 servicedesk gunicorn[115454]: [2026-11-25 11:03:09 +0100] [115454] [ERROR] Can't connect to ('127.0.0.1', 5000)
+nov 25 11:03:09 servicedesk systemd[1]: servicedesk-api.service: Main process exited, code=exited, status=1/FAILURE
+nov 25 11:03:09 servicedesk systemd[1]: servicedesk-api.service: Failed with result 'exit-code'.
+nov 25 11:03:12 servicedesk systemd[1]: Stopped servicedesk-api.service - ServiceDesk API (Flask + Gunicorn).
+nov 25 11:06:55 servicedesk systemd[1]: Started servicedesk-api.service - ServiceDesk API (Flask + Gunicorn).
+nov 25 11:06:56 servicedesk gunicorn[116247]: [2026-11-25 11:06:56 +0100] [116247] [INFO] Starting gunicorn 23.0.0
+nov 25 11:06:56 servicedesk gunicorn[116247]: [2026-11-25 11:06:56 +0100] [116247] [INFO] Listening at: http://127.0.0.1:5000 (116247)
+nov 25 11:06:56 servicedesk gunicorn[116247]: [2026-11-25 11:06:56 +0100] [116247] [INFO] Using worker: sync
+nov 25 11:06:56 servicedesk gunicorn[116249]: [2026-11-25 11:06:56 +0100] [116249] [INFO] Booting worker with pid: 116249
+nov 25 11:06:56 servicedesk gunicorn[116250]: [2026-11-25 11:06:56 +0100] [116250] [INFO] Booting worker with pid: 116250
+nov 25 11:08:43 servicedesk gunicorn[116247]: [2026-11-25 11:08:43 +0100] [116247] [INFO] Handling signal: term
+nov 25 11:08:43 servicedesk gunicorn[116250]: [2026-11-25 11:08:43 +0100] [116250] [INFO] Worker exiting (pid: 116250)
+nov 25 11:08:43 servicedesk systemd[1]: Stopping servicedesk-api.service - ServiceDesk API (Flask + Gunicorn)...
+nov 25 11:08:43 servicedesk gunicorn[116249]: [2026-11-25 11:08:43 +0100] [116249] [INFO] Worker exiting (pid: 116249)
+nov 25 11:08:43 servicedesk gunicorn[116247]: [2026-11-25 11:08:43 +0100] [116247] [INFO] Shutting down: Master
+nov 25 11:08:43 servicedesk systemd[1]: servicedesk-api.service: Deactivated successfully.
+nov 25 11:08:43 servicedesk systemd[1]: Stopped servicedesk-api.service - ServiceDesk API (Flask + Gunicorn).
+nov 25 11:08:43 servicedesk systemd[1]: servicedesk-api.service: Consumed 2.060s CPU time over 1min 47.680s wall clock time, 119M memory peak.
+nov 25 11:08:43 servicedesk systemd[1]: Started servicedesk-api.service - ServiceDesk API (Flask + Gunicorn).
+nov 25 11:08:43 servicedesk gunicorn[116386]: [2026-11-25 11:08:43 +0100] [116386] [INFO] Starting gunicorn 23.0.0
+nov 25 11:08:43 servicedesk gunicorn[116386]: [2026-11-25 11:08:43 +0100] [116386] [INFO] Listening at: http://127.0.0.1:5000 (116386)
+nov 25 11:08:43 servicedesk gunicorn[116386]: [2026-11-25 11:08:43 +0100] [116386] [INFO] Using worker: sync
+nov 25 11:08:43 servicedesk gunicorn[116393]: [2026-11-25 11:08:43 +0100] [116393] [INFO] Booting worker with pid: 116393

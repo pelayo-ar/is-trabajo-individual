@@ -1,0 +1,2 @@
+nov 25 11:09:21 servicedesk gunicorn[116393]: [2026-11-25 11:09:21,436] ERROR in errores: Fallo de conexión con la base de datos: (pymysql.err.OperationalError) (2003, "Can't connect to MySQL server on '127.0.0.1' ([Errno 111] Connection refused)")
+nov 25 11:09:21 servicedesk gunicorn[116393]: (Background on this error at: https://sqlalche.me/e/20/e3q8)
