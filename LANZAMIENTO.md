@@ -1,6 +1,6 @@
 # Lanzamiento de ServiceDesk
 
-Esta guía explica cómo poner en marcha ServiceDesk en una máquina Ubuntu 26.04 LTS, primero en conjunto y después por componentes.
+Esta guía explica cómo poner en marcha ServiceDesk en una máquina Ubuntu 26.04 LTS.
 
 ## Requisitos
 
