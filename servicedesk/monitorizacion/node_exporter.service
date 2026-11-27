@@ -1,0 +1,23 @@
+[Unit]
+Description=Prometheus Node Exporter (métricas del sistema)
+Documentation=https://github.com/prometheus/node_exporter
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=node_exporter
+Group=node_exporter
+# Escuchamos solo en local: Prometheus está en la misma máquina y no abrimos el puerto 9100 en ufw.
+# El colector systemd solo expone las unidades que nos interesan para la monitorización.
+ExecStart=/usr/local/bin/node_exporter \
+    --web.listen-address=127.0.0.1:9100 \
+    --collector.systemd \
+    --collector.systemd.unit-include=(servicedesk-api|mariadb|nginx).service
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
