@@ -15,7 +15,7 @@ WorkingDirectory=/opt/servicedesk/api
 EnvironmentFile=/etc/servicedesk/servicedesk.env
 Environment=PYTHONDONTWRITEBYTECODE=1
 # Gunicorn escucha solo en local; Nginx será el único punto de entrada (Fase 6).
-ExecStart=/opt/servicedesk/venv/bin/gunicorn -b 127.0.0.1:5000 -w 2 lanzar:app
+ExecStart=/opt/servicedesk/venv/bin/gunicorn -b 127.0.0.1:5000 -w 1 lanzar:app
 Restart=on-failure
 RestartSec=5
 # Endurecimiento básico: sin escalada de privilegios, directorio temporal propio,

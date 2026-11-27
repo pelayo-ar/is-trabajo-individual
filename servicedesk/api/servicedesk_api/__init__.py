@@ -35,4 +35,8 @@ def create_app():
     from .interfaz import interfaz as interfaz_blueprint
     app.register_blueprint(interfaz_blueprint)
 
+    # Registramos las métricas sin prefijo, para que el endpoint quede en /metrics.
+    from .metricas import metricas as metricas_blueprint
+    app.register_blueprint(metricas_blueprint)
+
     return app
