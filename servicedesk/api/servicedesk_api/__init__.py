@@ -39,4 +39,8 @@ def create_app():
     from .metricas import metricas as metricas_blueprint
     app.register_blueprint(metricas_blueprint)
 
+    # Registramos el blueprint de comprobación de estado en la raíz, para que quede en "/health".
+    from .health import health as health_blueprint
+    app.register_blueprint(health_blueprint)
+
     return app
