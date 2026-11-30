@@ -1,16 +1,33 @@
-# Configuración de Prometheus para ServiceDesk (Fase 13).
-# Prometheus recoge las métricas cada 15 s y las guarda en /var/lib/prometheus durante 15 días.
+# Configuración de Prometheus para ServiceDesk (Fases 13 y 18).
+# Recogemos métricas cada 15 s, evaluamos las reglas de alerta con el mismo intervalo
+# y enviamos las alertas a Alertmanager en local.
 global:
   scrape_interval: 15s
   evaluation_interval: 15s
 
+# Reglas de alerta versionadas en el repositorio y copiadas a /etc/prometheus/alerts.yml.
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["127.0.0.1:9093"]
+
 scrape_configs:
-  # Prometheus se monitoriza a sí mismo. Sirve para comprobar que el servidor funciona.
+  # Prometheus se monitoriza a sí mismo.
   - job_name: "prometheus"
     static_configs:
       - targets: ["127.0.0.1:9090"]
 
-  # Métricas del sistema operativo expuestas por Node Exporter en la misma máquina.
+  # Métricas del sistema operativo expuestas por Node Exporter.
   - job_name: "node"
     static_configs:
       - targets: ["127.0.0.1:9100"]
+
+  # Métricas de la aplicación. Consultamos Gunicorn directamente en 5000, no a través de Nginx,
+  # porque Nginx bloquea /metrics para el exterior (Fase 14).
+  - job_name: "servicedesk"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["127.0.0.1:5000"]

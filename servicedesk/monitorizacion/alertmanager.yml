@@ -1,0 +1,14 @@
+# Configuración de Alertmanager para ServiceDesk (Fase 18).
+# El receptor queda vacío: las alertas se generan y se muestran en la interfaz,
+# pero no se envían a ningún canal hasta la Fase 19 (notificación).
+global: {}
+
+route:
+  receiver: "vacio"
+  group_by: ["alertname", "severity"]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+
+receivers:
+  - name: "vacio"

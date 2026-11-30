@@ -1,0 +1,27 @@
+[Unit]
+Description=Alertmanager de ServiceDesk
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=alertmanager
+Group=alertmanager
+# Escuchamos solo en local. La API de cluster se desactiva con una cadena vacía,
+# porque por defecto abriría el puerto 9094 en todas las interfaces.
+ExecStart=/usr/local/bin/alertmanager \
+    --config.file=/etc/alertmanager/alertmanager.yml \
+    --storage.path=/var/lib/alertmanager \
+    --web.listen-address=127.0.0.1:9093 \
+    --cluster.listen-address=
+# Alertmanager recarga su configuración al recibir SIGHUP.
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
