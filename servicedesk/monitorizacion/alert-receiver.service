@@ -1,0 +1,22 @@
+[Unit]
+Description=Receptor de alertas de ServiceDesk (webhook de Alertmanager)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Usuario sin privilegios y sin shell, igual que el resto de servicios del proyecto.
+User=alertas
+Group=alertas
+ExecStart=/usr/bin/python3 /opt/servicedesk/monitorizacion/alert_receiver.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+# Solo podemos escribir en el directorio de evidencias.
+ReadWritePaths=/var/lib/servicedesk-alertas
+
+[Install]
+WantedBy=multi-user.target

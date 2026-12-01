@@ -1,14 +1,14 @@
-# Configuración de Alertmanager para ServiceDesk (Fase 18).
-# El receptor queda vacío: las alertas se generan y se muestran en la interfaz,
-# pero no se envían a ningún canal hasta la Fase 19 (notificación).
-global: {}
-
+# Agrupamos las alertas durante 10 segundos antes de notificarlas.
 route:
-  receiver: "vacio"
-  group_by: ["alertname", "severity"]
-  group_wait: 30s
-  group_interval: 5m
+  receiver: "webhook-local"
+  group_wait: 10s
+  group_interval: 1m
+  # Repetimos la notificación cada 4 horas si la alerta sigue activa.
   repeat_interval: 4h
 
 receivers:
-  - name: "vacio"
+  - name: "webhook-local"
+    webhook_configs:
+      - url: "http://127.0.0.1:5001/alertas"
+        # Pedimos también la notificación de cuando la alerta se resuelve.
+        send_resolved: true
