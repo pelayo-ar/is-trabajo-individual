@@ -1,0 +1,15 @@
+[Unit]
+Description=Copia de seguridad de la base de datos servicedesk
+After=mariadb.service
+Requires=mariadb.service
+
+[Service]
+# Tipo oneshot: systemd ejecuta el script, espera a que termine y registra su resultado.
+Type=oneshot
+User=root
+ExecStart=/usr/local/lib/servicedesk/backup/backup_bd.sh
+# Endurecimiento: el sistema de ficheros es de solo lectura salvo el directorio de copias.
+ProtectSystem=strict
+ReadWritePaths=/var/backups/servicedesk
+PrivateTmp=true
+NoNewPrivileges=true

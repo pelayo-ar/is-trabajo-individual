@@ -1,0 +1,10 @@
+[Unit]
+Description=Programa la copia diaria de servicedesk a las 03:00
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+# Si la VM estaba apagada a las 03:00, la copia se ejecuta al arrancar. Así no perdemos el día de copia.
+Persistent=true
+
+[Install]
+WantedBy=timers.target
