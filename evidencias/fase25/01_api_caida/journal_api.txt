@@ -1,0 +1,13 @@
+dic 04 12:51:53 servicedesk systemd[1]: Stopping servicedesk-api.service - ServiceDesk API (Flask + Gunicorn)...
+dic 04 12:51:53 servicedesk gunicorn[201135]: [2026-12-04 12:51:53 +0100] [201135] [INFO] Worker exiting (pid: 201135)
+dic 04 12:51:53 servicedesk gunicorn[201131]: [2026-12-04 12:51:53 +0100] [201131] [INFO] Handling signal: term
+dic 04 12:51:53 servicedesk gunicorn[201131]: [2026-12-04 12:51:53 +0100] [201131] [ERROR] Worker (pid:201135) was sent SIGTERM!
+dic 04 12:51:53 servicedesk gunicorn[201131]: [2026-12-04 12:51:53 +0100] [201131] [INFO] Shutting down: Master
+dic 04 12:51:53 servicedesk systemd[1]: servicedesk-api.service: Deactivated successfully.
+dic 04 12:51:53 servicedesk systemd[1]: Stopped servicedesk-api.service - ServiceDesk API (Flask + Gunicorn).
+dic 04 12:51:53 servicedesk systemd[1]: servicedesk-api.service: Consumed 1.230s CPU time over 5min 59.503s wall clock time, 72M memory peak.
+dic 04 12:55:20 servicedesk systemd[1]: Started servicedesk-api.service - ServiceDesk API (Flask + Gunicorn).
+dic 04 12:55:20 servicedesk gunicorn[201801]: [2026-12-04 12:55:20 +0100] [201801] [INFO] Starting gunicorn 23.0.0
+dic 04 12:55:20 servicedesk gunicorn[201801]: [2026-12-04 12:55:20 +0100] [201801] [INFO] Listening at: http://127.0.0.1:5000 (201801)
+dic 04 12:55:20 servicedesk gunicorn[201801]: [2026-12-04 12:55:20 +0100] [201801] [INFO] Using worker: sync
+dic 04 12:55:20 servicedesk gunicorn[201808]: [2026-12-04 12:55:20 +0100] [201808] [INFO] Booting worker with pid: 201808

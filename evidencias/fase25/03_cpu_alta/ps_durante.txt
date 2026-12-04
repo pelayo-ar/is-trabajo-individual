@@ -1,0 +1,6 @@
+    PID USER      NI %CPU COMMAND
+ 205527 uo300233  19 96.8 sh -c while :; do :; done
+ 205528 uo300233  19 96.3 sh -c while :; do :; done
+ 102959 grafana    0  2.8 /usr/share/grafana/bin/grafana server --config=/etc/grafana/grafana.ini --pidfile=/run/grafana/grafana-server.pid --packaging=deb cfg:default.paths.logs=/var/log/grafana cfg:default.paths.data=/var/lib/grafana cfg:default.paths.plugins=/var/lib/grafana/plugins cfg:default.paths.provisioning=/etc/grafana/provisioning cfg:default.paths.bundled_plugins=/var/lib/grafana/plugins-bundled
+ 111159 prometh+   0  0.9 /usr/local/bin/prometheus --config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/var/lib/prometheus --storage.tsdb.retention.time=15d --web.listen-address=127.0.0.1:9090
+ 204636 root       0  0.2 [kworker/1:1-events]
