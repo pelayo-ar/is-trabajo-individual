@@ -1,0 +1,66 @@
+== Arranque de esta sesión de boot ==
+2026-12-05 11:25:44
+== Unidades habilitadas y activas ==
+nginx: enabled=enabled active=active desde=Sat 2026-12-05 11:25:55 CET
+mariadb: enabled=enabled active=active desde=Sat 2026-12-05 11:25:56 CET
+servicedesk-api: enabled=enabled active=active desde=Sat 2026-12-05 11:25:56 CET
+prometheus: enabled=enabled active=active desde=Sat 2026-12-05 11:25:55 CET
+alertmanager: enabled=enabled active=active desde=Sat 2026-12-05 11:25:55 CET
+node_exporter: enabled=enabled active=active desde=Sat 2026-12-05 11:25:55 CET
+grafana-server: enabled=enabled active=active desde=Sat 2026-12-05 11:25:56 CET
+alert-receiver: enabled=enabled active=active desde=Sat 2026-12-05 11:25:55 CET
+servicedesk-backup.timer: enabled=enabled active=active desde=Sat 2026-12-05 11:25:53 CET
+ufw: enabled=enabled active=active desde=Sat 2026-12-05 11:25:52 CET
+fail2ban: enabled=enabled active=active desde=Sat 2026-12-05 11:25:53 CET
+== Unidades fallidas ==
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+== Comprobaciones HTTP ==
+health HTTPS: 200
+api via nginx: 200
+prometheus: 200
+alertmanager: 200
+node_exporter: 200
+grafana: 200
+== Escucha de puertos ==
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                                         
+LISTEN 0      511          0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=1159,fd=5),("nginx",pid=1158,fd=5),("nginx",pid=1157,fd=5))
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1387,fd=3),("systemd",pid=1,fd=96))                         
+LISTEN 0      2048       127.0.0.1:5000      0.0.0.0:*    users:(("gunicorn",pid=1193,fd=5),("gunicorn",pid=1186,fd=5))                  
+LISTEN 0      5          127.0.0.1:5001      0.0.0.0:*    users:(("python3",pid=1137,fd=3))                                              
+LISTEN 0      4096       127.0.0.1:9100      0.0.0.0:*    users:(("node_exporter",pid=1141,fd=4))                                        
+LISTEN 0      4096       127.0.0.1:9090      0.0.0.0:*    users:(("prometheus",pid=1142,fd=7))                                           
+LISTEN 0      4096       127.0.0.1:9093      0.0.0.0:*    users:(("alertmanager",pid=1139,fd=3))                                         
+LISTEN 0      511          0.0.0.0:443       0.0.0.0:*    users:(("nginx",pid=1159,fd=7),("nginx",pid=1158,fd=7),("nginx",pid=1157,fd=7))
+LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=341,fd=19))                                      
+LISTEN 0      80         127.0.0.1:3306      0.0.0.0:*    users:(("mariadbd",pid=1006,fd=31))                                            
+LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=341,fd=17))                                      
+LISTEN 0      511             [::]:80           [::]:*    users:(("nginx",pid=1159,fd=6),("nginx",pid=1158,fd=6),("nginx",pid=1157,fd=6))
+LISTEN 0      4096            [::]:22           [::]:*    users:(("sshd",pid=1387,fd=4),("systemd",pid=1,fd=97))                         
+LISTEN 0      511             [::]:443          [::]:*    users:(("nginx",pid=1159,fd=8),("nginx",pid=1158,fd=8),("nginx",pid=1157,fd=8))
+LISTEN 0      4096               *:3000            *:*    users:(("grafana",pid=1184,fd=80))                                             
+== Errores del arranque ==
+dic 05 11:25:51 servicedesk kernel: KHO: Failed to reserve lowmem scratch buffer
+dic 05 11:25:51 servicedesk kernel: KHO: Failed to reserve scratch area, disabling kexec handover
+dic 05 11:25:51 servicedesk kernel: cpu 0 spinlock event irq 52
+dic 05 11:25:51 servicedesk kernel: cpu 1 spinlock event irq 57
+dic 05 11:25:51 servicedesk kernel: acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+dic 05 11:25:51 servicedesk kernel: * Found PM-Timer Bug on the chipset. Due to workarounds for a bug,
+                                    * this clock source is slow. Consider trying other clock sources
+dic 05 11:25:51 servicedesk kernel: Grant table initialized
+dic 05 11:25:51 servicedesk kernel: vbd vbd-5696: 19 xenbus_dev_probe on device/vbd/5696
+dic 05 11:25:51 servicedesk systemd-sysv-generator[290]: SysV service '/etc/init.d/xe-linux-distribution' lacks a native systemd unit file, automatically generating a unit file for compatibility.
+dic 05 11:25:51 servicedesk systemd-sysv-generator[290]: Please update package to include a native systemd unit file.
+dic 05 11:25:51 servicedesk systemd-sysv-generator[290]: ! This compatibility logic is deprecated, expect removal soon. !
+dic 05 11:25:51 servicedesk lvm[411]: PV /dev/xvda3 online, VG ubuntu-vg is complete.
+dic 05 11:25:51 servicedesk lvm[411]: VG ubuntu-vg finished
+dic 05 11:25:51 servicedesk 55-scsi-sg3_id.rules[421]: WARNING: SCSI device sr0 has no device ID, consider changing .SCSI_ID_SERIAL_SRC in 00-scsi-sg3_config.rules
+dic 05 11:25:52 servicedesk kernel: piix4_smbus 0000:00:01.3: SMBus Host Controller not enabled!
+dic 05 11:25:53 servicedesk (udev-worker)[475]: cpu0: Process '/bin/sh -c '[ -e /dev/xen/xenbus ] && [ -e /sys/devices/system/cpu/cpu0/online ] && echo 1 > /sys/devices/system/cpu/cpu0/online'' failed with exit code 1.
+dic 05 11:25:53 servicedesk (cron)[815]: cron.service: Referenced but unset environment variable evaluates to an empty string: EXTRA_OPTS
+dic 05 11:25:53 servicedesk kernel: xen:xen_privcmd: No target domain found, blocking all hypercalls
+dic 05 11:25:54 servicedesk (mariadbd)[1006]: mariadb.service: Referenced but unset environment variable evaluates to an empty string: MYSQLD_OPTS, _WSREP_NEW_CLUSTER
+dic 05 11:26:01 servicedesk kernel: [UFW BLOCK] IN=enX0 OUT= MAC=5a:f7:96:a2:a9:03:4c:ae:a3:e9:6d:13:08:00 SRC=46.34.3.36 DST=156.35.165.4 LEN=44 TOS=0x04 PREC=0xA0 TTL=238 ID=54116 PROTO=TCP SPT=40007 DPT=29773 WINDOW=1025 RES=0x00 SYN URGP=0 
+dic 05 11:26:10 servicedesk kernel: [UFW BLOCK] IN=enX0 OUT= MAC=5a:f7:96:a2:a9:03:4c:ae:a3:e9:6d:13:08:00 SRC=47.245.139.47 DST=156.35.165.4 LEN=52 TOS=0x14 PREC=0x00 TTL=49 ID=59750 DF PROTO=TCP SPT=60774 DPT=12299 WINDOW=61690 RES=0x00 SYN URGP=0 
+dic 05 11:26:18 servicedesk kernel: kauditd_printk_skb: 180 callbacks suppressed
