@@ -1,3 +1,0 @@
-{"created_at":"2026-12-03T13:50:37","description":"Prueba de recuperaci\u00f3n","id":13,"priority":"alta","status":"abierta","title":"RECUPERACION-B2-135037","updated_at":"2026-12-03T13:50:37"}
-
-HTTP 200

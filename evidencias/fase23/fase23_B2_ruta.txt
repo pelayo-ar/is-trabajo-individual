@@ -1,1 +1,0 @@
-/var/backups/servicedesk/servicedesk_B2_20261203_135038.sql.gz
