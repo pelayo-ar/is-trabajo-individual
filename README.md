@@ -1,4 +1,4 @@
-# ServiceDesk – Trabajo individual de Infraestructuras y Sistemas
+# ServiceDesk - Trabajo individual de Ingeniería de Servicios
 
 Implementación de **ServiceDesk**, una aplicación web para la gestión de incidencias, desplegada sobre una máquina virtual Ubuntu 26.04 LTS.
 
